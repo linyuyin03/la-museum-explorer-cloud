@@ -45,4 +45,3 @@ No API keys, passwords or secrets are used or stored anywhere in this repository
 - Data: Los Angeles County public GIS service (Museums and Aquariums, layer 6).
 - SDK, basemap, components and the original Intro to FeatureLayer sample: Esri.
 - Hosting: Cloudflare.
-- AI tools: I used Claude (Anthropic) to help write the finder panel, list, distance sort and phone CSS, to test the page at phone size, and to draft this README. I reviewed and tested all code.
