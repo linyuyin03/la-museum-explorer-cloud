@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Find museums and aquariums across Los Angeles County by city, by name, or by distance from you." />
+    <title>LA Museum &amp; Aquarium Explorer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%237545eb' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="https://js.arcgis.com/5.1/"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <h1>LA Museum &amp; Aquarium Explorer</h1>
+        <section class="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">About this map</h2>
+          <div class="about-copy">
+            <p>Residents and visitors use this map to find museums and aquariums in Los Angeles County. Locations and venue details load live from <a href="https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LMS_Data_Public/MapServer/6" target="_blank" rel="noopener noreferrer">LA County’s public GIS layer</a> each time the page opens.</p>
+            <p>Pick a city, search by name, or tap <strong>Near me</strong> to sort the list by distance. Tap a venue in the list or a purple marker for its address, website, and a directions link. Confirm hours with the venue before you visit.</p>
+          </div>
+        </section>
+      </header>
+
+      <section id="explore" class="map-card" aria-label="Interactive museum and aquarium map">
+        <div class="map-bar">
+          <div class="map-hint"><span class="dot" aria-hidden="true"></span>Tap a marker or a list item for details</div>
+          <div id="status" role="status" aria-live="polite">Connecting to county data…</div>
+        </div>
+
+        <div class="map-layout">
+          <aside class="finder" aria-label="Find a venue">
+            <div class="controls">
+              <label for="city-filter">City</label>
+              <select id="city-filter" disabled>
+                <option value="">All cities</option>
+              </select>
+
+              <label for="name-search">Name</label>
+              <input id="name-search" type="search" placeholder="e.g. Getty, aquarium…" autocomplete="off" disabled />
+
+              <div class="buttons">
+                <button id="near-me" type="button" disabled>Near me</button>
+                <button id="reset" type="button" class="secondary" disabled>Reset</button>
+              </div>
+            </div>
+
+            <details id="list-panel" open>
+              <summary><span id="list-count">Venues</span></summary>
+              <ol id="venue-list" class="venue-list" aria-live="polite"></ol>
+            </details>
+          </aside>
+
+          <arcgis-map basemap="gray-vector" center="-118.25,34.05" zoom="9" aria-label="Los Angeles museums and aquariums">
+            <arcgis-zoom slot="top-left"></arcgis-zoom>
+            <arcgis-home slot="top-left"></arcgis-home>
+            <arcgis-legend slot="bottom-left"></arcgis-legend>
+            <arcgis-popup slot="popup"></arcgis-popup>
+          </arcgis-map>
+        </div>
+      </section>
+
+      <footer class="notes">
+        <span class="data-credit">Map data: <a href="https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LMS_Data_Public/MapServer/6" target="_blank" rel="noopener noreferrer">Los Angeles County public GIS service</a>. Basemap and SDK: Esri. Hosted on Cloudflare.</span>
+        <span>Yuyin Lin · SSCI 591 · Project 5</span>
+      </footer>
+      <noscript><p>Please enable JavaScript to use this map.</p></noscript>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

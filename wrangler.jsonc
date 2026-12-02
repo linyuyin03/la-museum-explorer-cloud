@@ -1,0 +1,9 @@
+// Cloudflare config: only the ./public folder is uploaded and made public.
+// README, server.cjs and this file stay in GitHub and are never served.
+{
+  "name": "la-museum-explorer",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
