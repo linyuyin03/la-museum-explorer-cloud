@@ -36,7 +36,7 @@ No API keys, passwords or secrets are used or stored anywhere in this repository
 ## Deploy (what I did)
 
 1. Pushed this folder to a public GitHub repository.
-2. In the Cloudflare dashboard: **Workers & Pages → Create → Create application → From Git repository → GitHub**, picked the repo.
+2. In the Cloudflare dashboard: **Workers & Pages → Create application → From Git repository → GitHub**, picked the repo.
 3. Set the project name to `la-museum-explorer` (matching `wrangler.jsonc`), left the build command empty and kept the deploy command `npx wrangler deploy` (the deploy reads `wrangler.jsonc`, which points at `public/`). No build step is needed.
 4. Every `git push` to `main` now redeploys automatically.
 
