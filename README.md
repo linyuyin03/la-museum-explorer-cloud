@@ -2,7 +2,7 @@
 
 Yuyin Lin | SSCI 591 | Project 5
 
-**Live app:** LIVE_URL_HERE
+**Live app:** https://la-museum-explorer.linyuyin03.workers.dev
 
 **One sentence:** Residents and visitors in Los Angeles County use this app to find museums and aquariums by city, by name, or by distance from where they stand.
 
@@ -36,8 +36,8 @@ No API keys, passwords or secrets are used or stored anywhere in this repository
 ## Deploy (what I did)
 
 1. Pushed this folder to a public GitHub repository.
-2. In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, picked the repo.
-3. Kept the default settings (the deploy reads `wrangler.jsonc`, which points at `public/`). No build step is needed.
+2. In the Cloudflare dashboard: **Workers & Pages → Create → Create application → From Git repository → GitHub**, picked the repo.
+3. Set the project name to `la-museum-explorer` (matching `wrangler.jsonc`), left the build command empty and kept the deploy command `npx wrangler deploy` (the deploy reads `wrangler.jsonc`, which points at `public/`). No build step is needed.
 4. Every `git push` to `main` now redeploys automatically.
 
 ## Credits
