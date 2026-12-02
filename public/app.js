@@ -1,5 +1,3 @@
-// LA Museum & Aquarium Explorer — Project 5
-// Data loads live from LA County's public ArcGIS REST service (no copy is stored in this repository).
 const serviceUrl = "https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LMS_Data_Public/MapServer/6";
 const baseWhere = "cat2 = 'Museums and Aquariums'";
 const fields = ["OBJECTID", "name", "addrln1", "city", "zip", "url", "description", "latitude", "longitude"];
@@ -14,10 +12,9 @@ const listElement = document.getElementById("venue-list");
 const listCount = document.getElementById("list-count");
 const listPanel = document.getElementById("list-panel");
 
-let allVenues = [];      // graphics returned by queryFeatures
-let userPoint = null;    // { latitude, longitude } once the user taps "Near me"
+let allVenues = [];
+let userPoint = null;
 
-// Collapse the list on small screens so the map stays visible.
 if (window.matchMedia("(max-width: 760px)").matches) listPanel.open = false;
 
 function text(value) {
@@ -34,7 +31,6 @@ function directionsHref(attributes) {
   return `https://www.google.com/maps/dir/?api=1&destination=${attributes.latitude},${attributes.longitude}`;
 }
 
-// Great-circle distance in kilometres.
 function distanceKm(a, b) {
   const toRad = (deg) => (deg * Math.PI) / 180;
   const dLat = toRad(b.latitude - a.latitude);
@@ -73,7 +69,6 @@ function buildPopup(feature) {
 
   const links = document.createElement("p");
   links.className = "popup-links";
-  // The popup renders inside a shadow root, so page CSS does not reach it: style inline.
   links.style.cssText = "display:flex;gap:18px;margin:14px 0 0;font-weight:600;";
   const site = websiteHref(attributes.url);
   if (site) {
@@ -129,7 +124,6 @@ try {
   viewElement.map.add(museums);
   const layerView = await viewElement.whenLayerView(museums);
 
-  // One live query brings every venue to the browser so the list, filter and distance sort run client-side.
   const result = await museums.queryFeatures({
     where: baseWhere,
     outFields: fields,
@@ -143,7 +137,6 @@ try {
     })
     .sort((a, b) => text(a.attributes.name).localeCompare(text(b.attributes.name)));
 
-  // City dropdown, built from the data itself.
   const cityCounts = new Map();
   for (const venue of allVenues) {
     const city = text(venue.attributes.city) || NO_CITY;

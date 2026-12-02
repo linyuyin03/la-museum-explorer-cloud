@@ -1,4 +1,3 @@
-// Local preview only (not deployed): serves the files in ./public at http://127.0.0.1:3000
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
