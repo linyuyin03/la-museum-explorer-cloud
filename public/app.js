@@ -53,6 +53,7 @@ function buildPopup(feature) {
   const wrapper = document.createElement("div");
   const details = document.createElement("dl");
   details.className = "venue-details";
+  details.style.cssText = "margin:0;";
   const address = [text(attributes.addrln1), text(attributes.city), text(attributes.zip)].filter(Boolean).join(", ");
   const rows = [
     ["Address", address],
@@ -62,14 +63,18 @@ function buildPopup(feature) {
     if (label === "About" && !value) continue;
     const term = document.createElement("dt");
     term.textContent = label;
+    term.style.cssText = "font-weight:700;margin-top:10px;";
     const description = document.createElement("dd");
     description.textContent = value || "Not provided by source";
+    description.style.cssText = "margin:3px 0 0;line-height:1.5;";
     details.append(term, description);
   }
   wrapper.append(details);
 
   const links = document.createElement("p");
   links.className = "popup-links";
+  // The popup renders inside a shadow root, so page CSS does not reach it: style inline.
+  links.style.cssText = "display:flex;gap:18px;margin:14px 0 0;font-weight:600;";
   const site = websiteHref(attributes.url);
   if (site) {
     const a = document.createElement("a");
